@@ -1,26 +1,155 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --black: #000000;
+  --white: #ffffff;
+  --grey-100: #f0f0f0;
+  --grey-200: #eeeeee;
+  --grey-300: #e2e2e2;
+  --grey-400: #cccccc;
+  --grey-600: #929292;
+  --line: rgba(0, 0, 0, 0.14);
+  --line-light: rgba(255, 255, 255, 0.18);
+  /* Tokens das landing pages (identidade paper/ink/gold) */
+  --paper: #f4f1ea;
+  --paper-soft: #faf8f3;
+  --ink: #26241f;
+  --ink-deep: #1c1a16;
+  --charcoal: #5b5a5d;
+  --gold: #9b9381;
+  --taupe: #9d937b;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-black: var(--black);
+  --color-white: var(--white);
+  --color-grey-100: var(--grey-100);
+  --color-grey-200: var(--grey-200);
+  --color-grey-300: var(--grey-300);
+  --color-grey-400: var(--grey-400);
+  --color-grey-600: var(--grey-600);
+  --color-line: var(--line);
+  --color-line-light: var(--line-light);
+  --color-paper: var(--paper);
+  --color-paper-soft: var(--paper-soft);
+  --color-ink: var(--ink);
+  --color-ink-deep: var(--ink-deep);
+  --color-charcoal: var(--charcoal);
+  --color-gold: var(--gold);
+  --color-taupe: var(--taupe);
+  --font-display: var(--font-serif-display), Georgia, serif;
+  --font-sans: var(--font-sans-body), Arial, Helvetica, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Escopo das landing pages: troca fontes, hairlines e seleção sem afetar
+   o institucional. Os componentes das LPs usam h1-h3 em Playfair. */
+.lp-scope {
+  --font-serif-display: var(--font-playfair);
+  --font-sans-body: var(--font-jost);
+  --line: rgba(91, 90, 93, 0.18);
+  font-family: var(--font-jost), ui-sans-serif, system-ui, sans-serif;
+}
+
+.lp-scope h1,
+.lp-scope h2,
+.lp-scope h3 {
+  font-family: var(--font-playfair), ui-serif, Georgia, serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.lp-scope ::selection {
+  background: var(--taupe);
+  color: var(--paper-soft);
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--font-sans-body), Arial, Helvetica, sans-serif;
+}
+
+::selection {
+  background: var(--black);
+  color: var(--white);
+}
+
+/* Tipografia display serif, estilo editorial */
+.display {
+  font-family: var(--font-serif-display), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.98;
+}
+
+/* Label uppercase com tracking largo */
+.label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+}
+
+/* Linha fina divisória */
+.hairline {
+  border-color: var(--line);
+}
+
+/* Fotos coloridas herdadas das LPs entram no universo P&B */
+.mono {
+  filter: grayscale(1) contrast(1.05);
+}
+
+/* Variante que recupera a cor original no hover do card (class group) */
+.mono-hover {
+  filter: grayscale(1) contrast(1.05);
+  transition: filter 0.6s ease;
+}
+
+.group:hover .mono-hover {
+  filter: grayscale(0) contrast(1);
+}
+
+/* Máscara para reveals do SplitText: cada linha nasce escondida */
+.split-line {
+  overflow: hidden;
+}
+
+/* Marquee infinito */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee 28s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
 }

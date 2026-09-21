@@ -1,0 +1,592 @@
+{
+  "specVersion": "1.0.0",
+  "geradoPor": "lp-checklist@1.0.0",
+  "origem": "retroativo",
+  "trimestre": "2026-Q3",
+  "projeto": {
+    "slug": "site-mendescorrea",
+    "nome": "site-mendescorrea",
+    "tipo": "site",
+    "complexidade": null,
+    "principal": true,
+    "repo": {
+      "remote": "https://github.com/DevLucasKaua/site-mendescorrea.git",
+      "branch": "main",
+      "commit": "e2bbbe160b310cf5309a493bea615feede6dc542",
+      "arvoreSuja": false
+    },
+    "url": {
+      "producao": null,
+      "preview": null
+    }
+  },
+  "cliente": {
+    "nome": null,
+    "escritorio": null,
+    "oab": null,
+    "email": null
+  },
+  "clickup": {
+    "taskId": null,
+    "taskUrl": null,
+    "lista": null
+  },
+  "producao": {
+    "time": "solo",
+    "agentes": [],
+    "inicio": null,
+    "fim": "2026-08-31T12:10:49-03:00",
+    "horas": null,
+    "retrabalho": {
+      "reinvocacoes": 0,
+      "bugsImplementacao": 0,
+      "detalhe": []
+    }
+  },
+  "conceito": {
+    "tese": null,
+    "nome": null,
+    "novo": null,
+    "aprovado": null,
+    "direcao": null,
+    "template": null
+  },
+  "blocos": {
+    "reutilizados": [],
+    "criados": [],
+    "sugeridos": [
+      "Footer",
+      "Header",
+      "Marquee",
+      "Counter",
+      "HeroImage",
+      "ImageReveal",
+      "LenisProvider",
+      "Preloader",
+      "Reveal",
+      "SplitReveal",
+      "Footer",
+      "Header",
+      "WhatsAppFloat",
+      "CasesList",
+      "DarkSplit",
+      "EditorialIntro",
+      "Faq",
+      "FinalCta",
+      "Hero",
+      "LawyerProfile",
+      "Pillars",
+      "ProcessSteps",
+      "ProofStrip",
+      "Stats",
+      "Counter",
+      "Parallax",
+      "Reveal",
+      "AboutIntro",
+      "AreasGrid",
+      "ContactCta",
+      "Credentials",
+      "Hero",
+      "Office",
+      "Process",
+      "Statement",
+      "Team"
+    ]
+  },
+  "vieses": [],
+  "itens": [
+    {
+      "id": "build.compila",
+      "status": "pendente",
+      "evidencia": {
+        "comando": "n/d",
+        "medido": {
+          "motivo": "build não executado no passe retroativo (use --build)"
+        }
+      }
+    },
+    {
+      "id": "build.tipos",
+      "status": "ok",
+      "metodo": "script",
+      "verificadoEm": "2026-09-21T14:47:38.483Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "comando": "npx tsc --noEmit",
+        "medido": {
+          "exit": 0
+        }
+      }
+    },
+    {
+      "id": "build.lint",
+      "status": "ok",
+      "metodo": "script",
+      "verificadoEm": "2026-09-21T14:47:41.800Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "comando": "npm run lint",
+        "medido": {
+          "exit": 0,
+          "warnings": 0
+        }
+      }
+    },
+    {
+      "id": "build.alvo-deploy",
+      "status": "falha",
+      "metodo": "script",
+      "verificadoEm": "2026-09-21T14:47:41.800Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "comando": "leitura de next.config / .github/workflows / vercel.json",
+        "medido": {
+          "alvo": "export estático",
+          "out": true,
+          "workflows": 0,
+          "vercelJson": false,
+          "faltas": [
+            "sem workflow de deploy nem vercel.json"
+          ]
+        }
+      }
+    },
+    {
+      "id": "build.console-limpo",
+      "status": "pendente"
+    },
+    {
+      "id": "build.tokens-spec",
+      "status": "ok",
+      "metodo": "script",
+      "verificadoEm": "2026-09-21T14:47:41.991Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "comando": "fidelity-check.sh (checks 1-5)",
+        "medido": {
+          "fails": [],
+          "totalFails": 0
+        }
+      }
+    },
+    {
+      "id": "sem.h1-unico",
+      "status": "ok",
+      "metodo": "script",
+      "verificadoEm": "2026-09-21T14:47:41.802Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "comando": "parse do HTML renderizado",
+        "medido": {
+          "rotas": 10,
+          "problemas": []
+        }
+      }
+    },
+    {
+      "id": "sem.landmarks",
+      "status": "falha",
+      "metodo": "script",
+      "verificadoEm": "2026-09-21T14:47:41.804Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "comando": "parse do HTML renderizado",
+        "medido": {
+          "rotas": 10,
+          "problemas": [
+            "out/atraso-de-obra.html: 6 <section> sem id",
+            "out/atuacao.html: 2 <section> sem id",
+            "out/contato.html: 2 <section> sem id",
+            "out/distrato-de-loteamento.html: 6 <section> sem id",
+            "out/distrato.html: 6 <section> sem id",
+            "out/index.html: 9 <section> sem id",
+            "out/legal.html: 1 <section> sem id",
+            "out/rescisao-indireta.html: 6 <section> sem id",
+            "out/sobre.html: 4 <section> sem id",
+            "out/vinculo-de-emprego.html: 6 <section> sem id"
+          ]
+        }
+      }
+    },
+    {
+      "id": "sem.alt",
+      "status": "ok",
+      "metodo": "script",
+      "verificadoEm": "2026-09-21T14:47:41.806Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "comando": "parse do HTML renderizado",
+        "medido": {
+          "imagens": 80,
+          "semAlt": 0,
+          "exemplos": []
+        }
+      }
+    },
+    {
+      "id": "sem.teclado",
+      "status": "pendente"
+    },
+    {
+      "id": "sem.alvos-44",
+      "status": "pendente"
+    },
+    {
+      "id": "sem.contraste-aa",
+      "status": "pendente"
+    },
+    {
+      "id": "img.formato",
+      "status": "falha",
+      "metodo": "script",
+      "verificadoEm": "2026-09-21T14:47:41.806Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "comando": "varredura de public/ por extensão (ícone/logo/OG isentos)",
+        "medido": {
+          "rasters": 19,
+          "fotos": 18,
+          "modernas": 0,
+          "legadas": [
+            "public/images/dr-luiz.jpg (94 KB)",
+            "public/images/dr-tiago.jpg (43 KB)",
+            "public/images/editorial-caneta.jpg (102 KB)",
+            "public/images/editorial-chaves.jpg (69 KB)",
+            "public/images/editorial-contrato.jpg (69 KB)",
+            "public/images/editorial-justica.jpg (165 KB)",
+            "public/images/editorial-livros.jpg (163 KB)",
+            "public/images/editorial-reuniao.jpg (82 KB)",
+            "public/images/hero-atraso-obra.jpg (186 KB)",
+            "public/images/hero-distrato.jpg (445 KB)",
+            "public/images/hero-loteamento.jpg (797 KB)",
+            "public/images/hero-rescisao.jpg (401 KB)",
+            "public/images/hero-vinculo.jpg (391 KB)",
+            "public/images/site-atuacao.jpg (709 KB)",
+            "public/images/site-contato.jpg (344 KB)",
+            "public/images/site-escritorio.jpg (235 KB)",
+            "public/images/site-hero.jpg (899 KB)",
+            "public/images/site-sobre.jpg (615 KB)"
+          ],
+          "isentas": [
+            "public/images/logo-hbm.png"
+          ]
+        }
+      }
+    },
+    {
+      "id": "img.peso",
+      "status": "falha",
+      "metodo": "script",
+      "verificadoEm": "2026-09-21T14:47:41.806Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "comando": "fs.statSync em public/",
+        "medido": {
+          "imagens": 19,
+          "totalKB": 5822,
+          "maior": "public/images/site-hero.jpg (899 KB)",
+          "faltas": [
+            "public/images/hero-distrato.jpg — 445 KB > 200 KB",
+            "public/images/hero-loteamento.jpg — 797 KB > 200 KB",
+            "public/images/hero-rescisao.jpg — 401 KB > 200 KB",
+            "public/images/hero-vinculo.jpg — 391 KB > 200 KB",
+            "public/images/site-atuacao.jpg — 709 KB > 200 KB",
+            "public/images/site-contato.jpg — 344 KB > 200 KB",
+            "public/images/site-escritorio.jpg — 235 KB > 200 KB",
+            "public/images/site-hero.jpg — 899 KB > 200 KB",
+            "public/images/site-sobre.jpg — 615 KB > 200 KB",
+            "hero public/images/hero-atraso-obra.jpg — 186 KB > 150 KB",
+            "hero public/images/hero-distrato.jpg — 445 KB > 150 KB",
+            "hero public/images/hero-loteamento.jpg — 797 KB > 150 KB",
+            "hero public/images/hero-rescisao.jpg — 401 KB > 150 KB",
+            "hero public/images/hero-vinculo.jpg — 391 KB > 150 KB",
+            "hero public/images/site-hero.jpg — 899 KB > 150 KB",
+            "total 5.69 MB > 1.5 MB"
+          ]
+        }
+      }
+    },
+    {
+      "id": "img.responsiva",
+      "status": "ok",
+      "metodo": "script",
+      "verificadoEm": "2026-09-21T14:47:41.814Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "comando": "largura intrínseca + grep de sizes/srcset/next-image",
+        "medido": {
+          "largas": [
+            "public/images/editorial-caneta.jpg (1400px)",
+            "public/images/editorial-chaves.jpg (1400px)",
+            "public/images/editorial-contrato.jpg (1400px)",
+            "public/images/editorial-justica.jpg (1400px)",
+            "public/images/editorial-livros.jpg (1400px)",
+            "public/images/editorial-reuniao.jpg (1400px)",
+            "public/images/hero-atraso-obra.jpg (2400px)",
+            "public/images/hero-distrato.jpg (2400px)"
+          ],
+          "nextImage": true,
+          "sizesOuSrcset": true
+        }
+      }
+    },
+    {
+      "id": "img.dimensoes-cls",
+      "status": "pendente"
+    },
+    {
+      "id": "resp.sem-overflow",
+      "status": "pendente"
+    },
+    {
+      "id": "resp.sem-preso-invisivel",
+      "status": "pendente"
+    },
+    {
+      "id": "resp.mobile-first",
+      "status": "pendente"
+    },
+    {
+      "id": "resp.legibilidade-320",
+      "status": "pendente"
+    },
+    {
+      "id": "ux.dobra",
+      "status": "pendente"
+    },
+    {
+      "id": "ux.ponto-focal",
+      "status": "pendente"
+    },
+    {
+      "id": "ux.cta-primario",
+      "status": "ok",
+      "metodo": "script",
+      "verificadoEm": "2026-09-21T14:47:41.817Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "comando": "parse do HTML: rótulo de CTA genérico",
+        "medido": {
+          "genericos": []
+        }
+      }
+    },
+    {
+      "id": "ux.cta-funciona",
+      "status": "pendente"
+    },
+    {
+      "id": "ux.5s",
+      "status": "pendente"
+    },
+    {
+      "id": "ux.grayscale",
+      "status": "pendente"
+    },
+    {
+      "id": "ux.nielsen",
+      "status": "pendente"
+    },
+    {
+      "id": "ux.autonomia-secao",
+      "status": "pendente"
+    },
+    {
+      "id": "motion.microinteracoes",
+      "status": "pendente"
+    },
+    {
+      "id": "motion.reduced",
+      "status": "pendente"
+    },
+    {
+      "id": "vies.tres",
+      "status": "falha",
+      "metodo": "script",
+      "verificadoEm": "2026-09-21T14:47:41.817Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "comando": "validação de vieses[] no .lpflow/checklist.json",
+        "medido": {
+          "documentados": 0,
+          "incompletos": 0,
+          "nomes": []
+        }
+      }
+    },
+    {
+      "id": "blocos.registro",
+      "status": "falha",
+      "metodo": "script",
+      "verificadoEm": "2026-09-21T14:47:41.817Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "comando": "validação de blocos[] + existência dos paths",
+        "medido": {
+          "reutilizados": 0,
+          "criados": 0,
+          "faltas": [
+            "nenhum bloco declarado"
+          ]
+        }
+      }
+    },
+    {
+      "id": "blocos.sem-duplicacao",
+      "status": "falha",
+      "metodo": "script",
+      "verificadoEm": "2026-09-21T14:47:41.991Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "comando": "fidelity-check.sh (check 6)",
+        "medido": {
+          "duplicados": [
+            "WARN: className longo repetido fora de ui/ (candidato a primitiva): className=\"absolute inset-0 bg-linear-to-t from-black/75 via-black/25 to-black/30\"",
+            "WARN: className longo repetido fora de ui/ (candidato a primitiva): className=\"absolute inset-0 flex items-center justify-center\"",
+            "WARN: className longo repetido fora de ui/ (candidato a primitiva): className=\"display mt-6 max-w-4xl text-5xl md:text-8xl\"",
+            "WARN: className longo repetido fora de ui/ (candidato a primitiva): className=\"display text-4xl md:col-span-9 md:text-6xl\"",
+            "WARN: className longo repetido fora de ui/ (candidato a primitiva): className=\"flex w-full items-center justify-between gap-6 py-5 text-left\"",
+            "WARN: className longo repetido fora de ui/ (candidato a primitiva): className=\"font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-gold\"",
+            "WARN: className longo repetido fora de ui/ (candidato a primitiva): className=\"inline-flex items-center justify-center bg-ink px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-paper-soft transition-colors duration-300 hover:bg-taupe\"",
+            "WARN: className longo repetido fora de ui/ (candidato a primitiva): className=\"label inline-block border border-black px-6 py-4 transition-colors duration-300 hover:bg-black hover:text-white\""
+          ],
+          "total": 19
+        }
+      }
+    },
+    {
+      "id": "entrega.seo",
+      "status": "ok",
+      "metodo": "script",
+      "verificadoEm": "2026-09-21T14:47:41.826Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "comando": "entrega técnica: favicon, sitemap, robots, OG",
+        "medido": {
+          "faltas": []
+        }
+      }
+    },
+    {
+      "id": "entrega.dados-oficiais",
+      "status": "ok",
+      "metodo": "script",
+      "verificadoEm": "2026-09-21T14:47:41.822Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "comando": "grep TODO/[A CONFIRMAR] × docs/PENDENCIAS.md",
+        "medido": {
+          "pendencias": 0,
+          "docPendencias": null,
+          "naoListadas": []
+        }
+      }
+    },
+    {
+      "id": "entrega.oab",
+      "status": "ok",
+      "metodo": "script",
+      "verificadoEm": "2026-09-21T14:47:41.825Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "comando": "léxico banido (Provimento OAB 205/2021) no texto visível",
+        "medido": {
+          "achados": []
+        }
+      }
+    },
+    {
+      "id": "entrega.acessos",
+      "status": "pendente"
+    },
+    {
+      "id": "entrega.deploy",
+      "status": "falha",
+      "metodo": "script",
+      "verificadoEm": "2026-09-21T14:47:41.825Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "comando": "checagem de deploy",
+        "medido": {
+          "url": null,
+          "canal": false,
+          "motivo": "URL de produção não registrada em projeto.url.producao"
+        }
+      }
+    },
+    {
+      "id": "entrega.tempo",
+      "status": "falha",
+      "metodo": "script",
+      "verificadoEm": "2026-09-21T14:47:41.825Z",
+      "verificadoPor": "lp-checklist",
+      "evidencia": {
+        "comando": "validação de producao.horas",
+        "medido": {
+          "registrado": false
+        }
+      }
+    }
+  ],
+  "resumo": {
+    "aprovado": false,
+    "obrigatorios": {
+      "total": 35,
+      "ok": 9,
+      "falha": 8,
+      "pendente": 18,
+      "na": 0,
+      "bloqueadoAceito": 0
+    },
+    "opcionais": {
+      "total": 4,
+      "ok": 1,
+      "falha": 1,
+      "pendente": 2,
+      "na": 0,
+      "bloqueadoAceito": 0
+    },
+    "kpis": {
+      "checklist-100": 0.26,
+      "imagens-otimizadas": 0.25,
+      "vieses-3": 0,
+      "responsividade-3bp": 0,
+      "ux-hierarquia-cta": 0.17
+    }
+  },
+  "verificacao": {
+    "executadoEm": "2026-09-21T14:47:41.991Z",
+    "host": "lucasnotbook",
+    "scriptVersao": "1.0.0",
+    "navegador": null,
+    "fidelityCheck": {
+      "executado": true,
+      "fails": 0,
+      "warns": 20,
+      "dups": [
+        "WARN: className longo repetido fora de ui/ (candidato a primitiva): className=\"absolute inset-0 bg-linear-to-t from-black/75 via-black/25 to-black/30\"",
+        "WARN: className longo repetido fora de ui/ (candidato a primitiva): className=\"absolute inset-0 flex items-center justify-center\"",
+        "WARN: className longo repetido fora de ui/ (candidato a primitiva): className=\"display mt-6 max-w-4xl text-5xl md:text-8xl\"",
+        "WARN: className longo repetido fora de ui/ (candidato a primitiva): className=\"display text-4xl md:col-span-9 md:text-6xl\"",
+        "WARN: className longo repetido fora de ui/ (candidato a primitiva): className=\"flex w-full items-center justify-between gap-6 py-5 text-left\"",
+        "WARN: className longo repetido fora de ui/ (candidato a primitiva): className=\"font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-gold\"",
+        "WARN: className longo repetido fora de ui/ (candidato a primitiva): className=\"inline-flex items-center justify-center bg-ink px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-paper-soft transition-colors duration-300 hover:bg-taupe\"",
+        "WARN: className longo repetido fora de ui/ (candidato a primitiva): className=\"label inline-block border border-black px-6 py-4 transition-colors duration-300 hover:bg-black hover:text-white\"",
+        "WARN: className longo repetido fora de ui/ (candidato a primitiva): className=\"mono object-cover transition-transform duration-700 ease-out group-hover:scale-105\"",
+        "WARN: className longo repetido fora de ui/ (candidato a primitiva): className=\"mt-14 divide-y divide-line border-y hairline\"",
+        "WARN: className longo repetido fora de ui/ (candidato a primitiva): className=\"mt-3 text-sm leading-relaxed text-grey-600\"",
+        "WARN: className longo repetido fora de ui/ (candidato a primitiva): className=\"mt-5 text-sm leading-relaxed text-grey-600\"",
+        "WARN: className longo repetido fora de ui/ (candidato a primitiva): className=\"mt-5 text-sm leading-relaxed text-paper/75\"",
+        "WARN: className longo repetido fora de ui/ (candidato a primitiva): className=\"mt-8 inline-flex items-center justify-center bg-paper-soft px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-ink transition-colors duration-300 hover:bg-taupe hover:text-paper-soft\"",
+        "WARN: className longo repetido fora de ui/ (candidato a primitiva): className=\"mx-auto max-w-7xl px-5 py-24 md:px-10 md:py-36\"",
+        "WARN: className longo repetido fora de ui/ (candidato a primitiva): className=\"object-cover transition-transform duration-700 hover:scale-105\"",
+        "WARN: className longo repetido fora de ui/ (candidato a primitiva): className=\"relative mx-auto max-w-7xl px-5 pb-20 pt-48 md:px-10 md:pb-28 md:pt-64\"",
+        "WARN: className longo repetido fora de ui/ (candidato a primitiva): className=\"relative overflow-hidden bg-black text-white\"",
+        "WARN: className longo repetido fora de ui/ (candidato a primitiva): className=\"text-center text-3xl leading-snug text-ink md:text-4xl\""
+      ]
+    },
+    "divergencias": []
+  },
+  "envio": null,
+  "notes": null
+}

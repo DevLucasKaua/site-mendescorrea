@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Instrument_Serif, Inter, Jost, Playfair_Display } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import LenisProvider from "@/components/motion/LenisProvider";
 import { office } from "@/lib/site";
@@ -56,6 +57,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body>
         <LenisProvider>{children}</LenisProvider>
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=AW-4456246100"
+          strategy="afterInteractive"
+        />
+        <Script id="google-tag" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'AW-4456246100');`}
+        </Script>
       </body>
     </html>
   );

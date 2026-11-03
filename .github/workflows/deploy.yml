@@ -1,4 +1,4 @@
-# Publica o site (hbmadvogados.com) na Hostinger por FTP a cada push em main.
+# Publica o site (hbmadvogados.com) na i7host por FTP a cada push em main.
 # Copiado do deploy.yml do lp-template.
 #
 # O gate tem duas camadas, porque `secrets.*` não pode entrar em `if:`:
@@ -64,10 +64,10 @@ jobs:
           password: ${{ secrets.FTP_PASSWORD }}
           server-dir: ${{ secrets.FTP_SERVER_DIR }}
           local-dir: ./out/
-          # O certificado da Hostinger é emitido para *.hstgr.io: transporte
-          # cifrado, sem validar o nome do servidor.
+          # Hospedagem i7host (cPanel): o certificado é de server15.i7host.com.br,
+          # por isso FTP_SERVER usa esse nome em vez de ftp.hbmadvogados.com.
           protocol: ftps
-          security: loose
+          security: strict
           port: 21
           state-name: .deploy-estado.json
           exclude: |

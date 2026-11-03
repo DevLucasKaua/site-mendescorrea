@@ -28,4 +28,8 @@ ErrorDocument 404 /404.html
   <FilesMatch "\.(jpg|jpeg|png|webp|ico)$">
     Header set Cache-Control "public, max-age=604800"
   </FilesMatch>
+  # Paginas e payloads de navegacao sem hash: sempre revalidar no servidor
+  <FilesMatch "\.(html|txt|xml)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
 </IfModule>

@@ -15,6 +15,33 @@ export const realEstateWhatsappHref = waLink(
   "Olá, Dr. Tiago. Cheguei pelo site da HBM Advogados e gostaria de uma análise do meu caso imobiliário."
 );
 
+export const trafficWhatsappHref = waLink(
+  lawyers.silsi.whatsapp,
+  "Olá, Dra. Silsi. Cheguei pelo site da HBM Advogados e gostaria de uma análise do meu caso de trânsito."
+);
+
+/** Um WhatsApp por área: usado no "Fale conosco", no contato e no rodapé. */
+export const whatsappChannels = [
+  {
+    label: "Direito Imobiliário",
+    person: lawyers.tiago.shortName,
+    phone: lawyers.tiago.phoneDisplay,
+    href: realEstateWhatsappHref,
+  },
+  {
+    label: "Direito do Trabalho",
+    person: lawyers.luiz.shortName,
+    phone: lawyers.luiz.phoneDisplay,
+    href: laborWhatsappHref,
+  },
+  {
+    label: "Direito de Trânsito",
+    person: lawyers.silsi.shortName,
+    phone: lawyers.silsi.phoneDisplay,
+    href: trafficWhatsappHref,
+  },
+] as const;
+
 export const nav = {
   links: [
     { label: "Início", href: "/" },
@@ -29,7 +56,7 @@ export const home = {
   hero: {
     title: "HBM Advogados",
     tagline: "Advocacia técnica e humana desde 1988",
-    line: "Direito imobiliário, direito do trabalho, atuação em todo o Brasil, atendimento 100% online.",
+    line: "Direito imobiliário, do trabalho, de trânsito e outras áreas, com atuação em todo o Brasil e atendimento 100% online.",
     image: "/images/site-hero.jpg",
     imageAlt: "Corredor de pilares em preto e branco",
   },
@@ -80,7 +107,7 @@ export const home = {
   areas: {
     label: "Áreas de atuação",
     title: "Teses em que somos especialistas",
-    ctaLabel: "Ver todas",
+    ctaLabel: "Ver todas as áreas",
   },
   team: {
     label: "Equipe",
@@ -90,11 +117,14 @@ export const home = {
   marquee: [
     "Direito Imobiliário",
     "Direito do Trabalho",
+    "Direito de Trânsito",
     "Distrato",
     "Atraso de obra",
     "Loteamentos",
+    "Multipropriedade",
     "Rescisão indireta",
     "Vínculo de emprego",
+    "Suspensão e cassação da CNH",
     "Desde 1988",
   ],
   contact: {
@@ -150,18 +180,12 @@ export const contact = {
     imageAlt: "Detalhes arquitetônicos em preto e branco",
   },
   channels: [
-    {
-      label: "Direito Imobiliário",
-      person: lawyers.tiago.shortName,
-      detail: lawyers.tiago.phoneDisplay,
-      href: realEstateWhatsappHref,
-    },
-    {
-      label: "Direito do Trabalho",
-      person: lawyers.luiz.shortName,
-      detail: lawyers.luiz.phoneDisplay,
-      href: laborWhatsappHref,
-    },
+    ...whatsappChannels.map((c) => ({
+      label: c.label,
+      person: c.person,
+      detail: c.phone,
+      href: c.href,
+    })),
     {
       label: "E-mail",
       person: office.nameShort,

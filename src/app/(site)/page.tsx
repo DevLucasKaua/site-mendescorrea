@@ -10,7 +10,7 @@ import Statement from "@/components/home/Statement";
 import Marquee from "@/components/Marquee";
 import ContactCta from "@/components/home/ContactCta";
 import { home } from "@/lib/content";
-import { lawyers, office, practiceAreas } from "@/lib/site";
+import { isExternal, lawyers, office, practiceAreas } from "@/lib/site";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -38,7 +38,11 @@ export default function Home() {
     sameAs: [office.instagramUrl],
     makesOffer: practiceAreas.map((a) => ({
       "@type": "Offer",
-      itemOffered: { "@type": "Service", name: a.title, url: a.url },
+      itemOffered: {
+        "@type": "Service",
+        name: a.title,
+        ...(isExternal(a.url) ? {} : { url: a.url }),
+      },
     })),
   };
 

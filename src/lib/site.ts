@@ -49,6 +49,14 @@ export const lawyers = {
       "Há 15 anos atua na defesa de compradores de imóveis em todo o país, em casos de atraso de obra, distrato e revisão contratual, à frente de uma equipe especializada em direito imobiliário.",
     ],
   },
+  silsi: {
+    name: "Dra. Silsi de Oliveira Mendes Henrique Barbosa",
+    shortName: "Dra. Silsi",
+    oab: "OAB/SP 96.122",
+    phoneDisplay: "(11) 98476-0016",
+    whatsapp: "5511984760016",
+    area: "Direito de Trânsito",
+  },
 } as const;
 
 export const socialProof = {
@@ -62,7 +70,7 @@ export const socialProof = {
 export type PracticeArea = {
   slug: string;
   title: string;
-  field: "Direito Imobiliário" | "Direito do Trabalho";
+  field: "Direito Imobiliário" | "Direito do Trabalho" | "Direito de Trânsito";
   lawyer: keyof typeof lawyers;
   description: string;
   summary: string;
@@ -108,6 +116,18 @@ export const practiceAreas: readonly PracticeArea[] = [
     url: "/distrato-de-loteamento",
   },
   {
+    slug: "distrato-de-multipropriedade",
+    title: "Distrato de multipropriedade",
+    field: "Direito Imobiliário",
+    lawyer: "tiago",
+    description:
+      "Comprou uma cota de multipropriedade e se arrependeu? Cancele e recupere o que pagou.",
+    summary:
+      "Para quem comprou fração de imóvel em resort ou hotel e não quer mais seguir com as parcelas e taxas de manutenção. É possível buscar o distrato com devolução dos valores pagos, pela via extrajudicial ou judicial.",
+    image: "/images/hero-multipropriedade.jpg",
+    url: "/distrato",
+  },
+  {
     slug: "rescisao-indireta",
     title: "Rescisão indireta",
     field: "Direito do Trabalho",
@@ -131,7 +151,78 @@ export const practiceAreas: readonly PracticeArea[] = [
     image: "/images/hero-vinculo.jpg",
     url: "/vinculo-de-emprego",
   },
+  {
+    slug: "direito-de-transito",
+    title: "Direito de Trânsito",
+    field: "Direito de Trânsito",
+    lawyer: "silsi",
+    description:
+      "Suspensão ou cassação da CNH, recursos no DETRAN/SP e defesa de credenciados.",
+    summary:
+      "A área que deu origem ao escritório, em 1988. Defesa de motoristas em processos de suspensão e cassação da CNH, recursos administrativos perante o DETRAN/SP, ações judiciais e defesa de despachantes, CFCs e credenciados.",
+    image: "/images/hero-transito.jpg",
+    // Sem página própria: o contato vai direto ao WhatsApp da área
+    url: waLink(
+      lawyers.silsi.whatsapp,
+      "Olá, Dra. Silsi. Cheguei pelo site da HBM Advogados e gostaria de uma análise do meu caso de trânsito."
+    ),
+  },
 ] as const;
+
+export const trafficFronts = [
+  {
+    title: "Suspensão da CNH",
+    text: "Defesa em processos de suspensão do direito de dirigir.",
+  },
+  {
+    title: "Cassação da CNH",
+    text: "Atuação técnica em processos de cassação da habilitação.",
+  },
+  {
+    title: "Irregularidades de condutores",
+    text: "Defesa de motoristas em processos por irregularidades.",
+  },
+  {
+    title: "Agentes credenciados ao DETRAN/SP",
+    text: "Defesa de despachantes, CFCs e credenciados em processos sancionatórios.",
+  },
+  {
+    title: "Recursos administrativos",
+    text: "Elaboração de defesas e recursos perante o DETRAN/SP.",
+  },
+  {
+    title: "Ações judiciais",
+    text: "Medidas judiciais relacionadas ao direito de dirigir.",
+  },
+] as const;
+
+/** Áreas atendidas sem página própria; o contato vai pelo WhatsApp geral. */
+export const otherAreas = [
+  {
+    title: "Direito Cível",
+    text: "Ações indenizatórias contra seguradoras, por erro médico, fraudes bancárias e outras disputas do dia a dia.",
+  },
+  {
+    title: "Direito do Trabalho",
+    text: "Além das teses em destaque, demais demandas trabalhistas de empregados, do vínculo às verbas rescisórias.",
+  },
+  {
+    title: "Direito Previdenciário",
+    text: "Aposentadorias, benefícios e revisões junto ao INSS.",
+  },
+  {
+    title: "Direito Empresarial",
+    text: "Contratos, assessoria e disputas envolvendo empresas e sócios.",
+  },
+  {
+    title: "Direito Tributário",
+    text: "Defesa de pessoas e empresas em questões fiscais e tributárias.",
+  },
+] as const;
+
+export function isExternal(href: string) {
+  return href.startsWith("http");
+}
 
 export function waLink(whatsapp: string, message: string) {
   return `https://wa.me/${whatsapp}?text=${encodeURIComponent(message)}`;

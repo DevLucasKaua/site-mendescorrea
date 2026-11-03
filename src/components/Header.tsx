@@ -4,12 +4,13 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { nav } from "@/lib/content";
+import { nav, whatsappChannels } from "@/lib/content";
 import { office } from "@/lib/site";
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [talkOpen, setTalkOpen] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -61,18 +62,55 @@ export default function Header() {
                 {l.label}
               </Link>
             ))}
-            <a
-              href={nav.cta.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`label border px-5 py-3 transition-colors duration-300 ${
-                light
-                  ? "border-white text-white hover:bg-white hover:text-black"
-                  : "border-black text-black hover:bg-black hover:text-white"
-              }`}
+            {/* Fale conosco: um WhatsApp por área */}
+            <div
+              className="relative"
+              onMouseEnter={() => setTalkOpen(true)}
+              onMouseLeave={() => setTalkOpen(false)}
+              onBlur={(e) => {
+                if (!e.currentTarget.contains(e.relatedTarget)) setTalkOpen(false);
+              }}
             >
-              {nav.cta.label}
-            </a>
+              <button
+                type="button"
+                aria-expanded={talkOpen}
+                aria-haspopup="true"
+                onClick={() => setTalkOpen((v) => !v)}
+                className={`label border px-5 py-3 transition-colors duration-300 ${
+                  light
+                    ? "border-white text-white hover:bg-white hover:text-black"
+                    : "border-black text-black hover:bg-black hover:text-white"
+                }`}
+              >
+                {nav.cta.label}
+              </button>
+              <div
+                className={`absolute right-0 top-full pt-3 transition-all duration-300 ${
+                  talkOpen
+                    ? "visible translate-y-0 opacity-100"
+                    : "invisible -translate-y-1 opacity-0"
+                }`}
+              >
+                <ul className="w-80 divide-y divide-line border hairline bg-white text-black shadow-sm">
+                  {whatsappChannels.map((c) => (
+                    <li key={c.label}>
+                      <a
+                        href={c.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="block px-5 py-4 transition-colors duration-300 hover:bg-grey-100"
+                      >
+                        <span className="label block text-grey-600">{c.label}</span>
+                        <span className="display mt-1 block text-xl">{c.phone}</span>
+                        <span className="mt-1 block text-xs text-grey-600">
+                          {c.person} · WhatsApp
+                        </span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
           </nav>
 
           <button
@@ -108,17 +146,29 @@ export default function Header() {
               {l.label}
             </Link>
           ))}
-          <a
-            href={nav.cta.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`label mt-6 inline-block w-fit border border-white px-6 py-4 text-white transition-all duration-500 ${
+          <div
+            className={`mt-6 transition-all duration-500 ${
               open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
             }`}
             style={{ transitionDelay: open ? "420ms" : "0ms" }}
           >
-            {nav.cta.label}
-          </a>
+            <p className="label text-grey-600">{nav.cta.label}</p>
+            <ul className="mt-4 flex flex-col gap-3">
+              {whatsappChannels.map((c) => (
+                <li key={c.label}>
+                  <a
+                    href={c.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-baseline justify-between gap-4 border border-line-light px-5 py-3 text-white"
+                  >
+                    <span className="label text-grey-400">{c.label}</span>
+                    <span className="text-sm">{c.phone}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
         </nav>
       </div>
     </>

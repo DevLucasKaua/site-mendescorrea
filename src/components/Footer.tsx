@@ -1,7 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { nav } from "@/lib/content";
-import { lawyers, office, practiceAreas, socialProof } from "@/lib/site";
+import {
+  isExternal,
+  lawyers,
+  office,
+  practiceAreas,
+  socialProof,
+} from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -40,7 +46,13 @@ export default function Footer() {
             <ul className="mt-5 space-y-3 text-sm">
               {practiceAreas.map((a) => (
                 <li key={a.slug}>
-                  <a href={a.url} className="transition-opacity hover:opacity-60">
+                  <a
+                    href={a.url}
+                    {...(isExternal(a.url)
+                      ? { target: "_blank", rel: "noopener noreferrer" }
+                      : {})}
+                    className="transition-opacity hover:opacity-60"
+                  >
                     {a.title}
                   </a>
                 </li>
@@ -56,6 +68,10 @@ export default function Footer() {
               </li>
               <li>
                 {lawyers.luiz.shortName} · {lawyers.luiz.phoneDisplay}
+              </li>
+              <li>
+                Trânsito: {lawyers.silsi.shortName} ·{" "}
+                {lawyers.silsi.phoneDisplay}
               </li>
               <li>
                 <a
@@ -100,7 +116,8 @@ export default function Footer() {
           <p className="text-xs leading-relaxed text-grey-600">
             {office.legalEntity} · CNPJ {office.cnpj} ·{" "}
             {lawyers.tiago.name}, {lawyers.tiago.oab} ·{" "}
-            {lawyers.luiz.name}, {lawyers.luiz.oab}
+            {lawyers.luiz.name}, {lawyers.luiz.oab} ·{" "}
+            {lawyers.silsi.name}, {lawyers.silsi.oab}
           </p>
           <p className="mt-3 max-w-3xl text-xs leading-relaxed text-grey-600">
             {office.legalNotice}

@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     template: `%s | ${office.nameShort}`,
   },
   description:
-    "Escritório de advocacia em São Bernardo do Campo/SP com atuação nacional em direito imobiliário e direito do trabalho. Atendimento 100% online.",
+    "Escritório de advocacia em São Bernardo do Campo/SP com atuação nacional em direito imobiliário, do trabalho e de trânsito, além de outras áreas. Atendimento 100% online.",
   openGraph: {
     siteName: office.nameShort,
     locale: "pt_BR",

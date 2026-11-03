@@ -161,11 +161,7 @@ export const practiceAreas: readonly PracticeArea[] = [
     summary:
       "A área que deu origem ao escritório, em 1988. Defesa de motoristas em processos de suspensão e cassação da CNH, recursos administrativos perante o DETRAN/SP, ações judiciais e defesa de despachantes, CFCs e credenciados.",
     image: "/images/hero-transito.jpg",
-    // Sem página própria: o contato vai direto ao WhatsApp da área
-    url: waLink(
-      lawyers.silsi.whatsapp,
-      "Olá, Dra. Silsi. Cheguei pelo site da HBM Advogados e gostaria de uma análise do meu caso de trânsito."
-    ),
+    url: "/direito-de-transito",
   },
 ] as const;
 

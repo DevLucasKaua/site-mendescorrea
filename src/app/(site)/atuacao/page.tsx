@@ -163,14 +163,22 @@ export default function AtuacaoPage() {
               <p className="display text-2xl md:text-3xl">
                 Atendimento: {lawyers.silsi.phoneDisplay}
               </p>
-              <a
-                href={trafficWhatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="label inline-block w-fit border border-white px-6 py-4 transition-colors duration-300 hover:bg-white hover:text-black"
-              >
-                Falar com {lawyers.silsi.shortName} pelo WhatsApp
-              </a>
+              <div className="flex flex-wrap gap-4">
+                <a
+                  href="/direito-de-transito"
+                  className="label inline-block w-fit border border-white px-6 py-4 transition-colors duration-300 hover:bg-white hover:text-black"
+                >
+                  Visitar página da tese
+                </a>
+                <a
+                  href={trafficWhatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="label inline-block w-fit bg-white px-6 py-4 text-black transition-opacity duration-300 hover:opacity-80"
+                >
+                  Falar com {lawyers.silsi.shortName} pelo WhatsApp
+                </a>
+              </div>
             </div>
           </Reveal>
         </div>

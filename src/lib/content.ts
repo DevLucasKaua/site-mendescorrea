@@ -57,8 +57,9 @@ export const home = {
     title: "HBM Advogados",
     tagline: "Advocacia técnica e humana desde 1988",
     line: "Direito imobiliário, do trabalho, de trânsito e outras áreas, com atuação em todo o Brasil e atendimento 100% online.",
-    image: "/images/site-hero.jpg",
-    imageAlt: "Corredor de pilares em preto e branco",
+    // Opção moderna pedida pelo cliente; a dos pilares segue em /images/site-hero.jpg
+    image: "/images/site-hero-linhas.jpg",
+    imageAlt: "Forro de ripas metálicas em linhas paralelas, em preto e branco",
   },
   about: {
     label: "O escritório",

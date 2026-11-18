@@ -56,18 +56,23 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={`${serifDisplay.variable} ${sansBody.variable} ${playfair.variable} ${jost.variable} antialiased`}
     >
       <head>
-        <Script id="google-tag-manager" strategy="afterInteractive">
-          {`(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        {/* Google Tag Manager (GTM-5SL6QLHH): script inline no topo do <head>,
+            como pede a instalação do GTM. */}
+        {/* eslint-disable-next-line @next/next/next-script-for-ga -- snippet oficial, sem esperar a hidratação */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-})(window,document,'script','dataLayer','GTM-5D3P6M8');`}
-        </Script>
+})(window,document,'script','dataLayer','GTM-5SL6QLHH');`,
+          }}
+        />
       </head>
       <body>
         <noscript>
           <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-5D3P6M8"
+            src="https://www.googletagmanager.com/ns.html?id=GTM-5SL6QLHH"
             height="0"
             width="0"
             style={{ display: "none", visibility: "hidden" }}

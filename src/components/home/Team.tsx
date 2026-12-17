@@ -5,7 +5,7 @@ import ImageReveal from "@/components/motion/ImageReveal";
 import { home } from "@/lib/content";
 import { lawyers, waLink } from "@/lib/site";
 
-const members = [lawyers.tiago, lawyers.luiz];
+const members = [lawyers.silsi, lawyers.tiago, lawyers.luiz];
 
 export default function Team() {
   return (
@@ -27,7 +27,7 @@ export default function Team() {
           </div>
         </div>
 
-        <div className="mt-16 grid gap-12 md:grid-cols-2">
+        <div className="mt-16 grid gap-12 md:grid-cols-3">
           {members.map((m, i) => (
             <Reveal key={m.oab} delay={i * 0.15} className="group">
               <ImageReveal className="aspect-3/4 w-full" parallax={5}>
@@ -35,11 +35,11 @@ export default function Team() {
                   src={m.photo}
                   alt={m.name}
                   fill
-                  sizes="(min-width: 768px) 50vw, 100vw"
+                  sizes="(min-width: 768px) 33vw, 100vw"
                   className="mono-hover object-cover object-top"
                 />
               </ImageReveal>
-              <div className="mt-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+              <div className="mt-6 flex flex-col gap-6">
                 <div>
                   <h3 className="display text-2xl md:text-3xl">{m.name}</h3>
                   <p className="label mt-3 text-grey-600">
@@ -53,9 +53,9 @@ export default function Team() {
                   )}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="label shrink-0 border border-white px-5 py-3 transition-colors duration-300 hover:bg-white hover:text-black"
+                  className="label w-fit shrink-0 border border-white px-5 py-3 transition-colors duration-300 hover:bg-white hover:text-black"
                 >
-                  Falar com {m.shortName.replace("Dr. ", "")}
+                  Falar com {m.shortName.replace(/^Dra?\. /, "")}
                 </a>
               </div>
             </Reveal>

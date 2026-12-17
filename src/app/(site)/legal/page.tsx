@@ -32,6 +32,9 @@ export default function LegalPage() {
           <p className="mt-1 text-sm leading-relaxed">
             {lawyers.luiz.name}, {lawyers.luiz.oab}
           </p>
+          <p className="mt-1 text-sm leading-relaxed">
+            {lawyers.silsi.name}, {lawyers.silsi.oab}
+          </p>
         </div>
 
         <div>

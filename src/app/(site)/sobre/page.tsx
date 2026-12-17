@@ -5,7 +5,7 @@ import ImageReveal from "@/components/motion/ImageReveal";
 import Reveal from "@/components/motion/Reveal";
 import SplitReveal from "@/components/motion/SplitReveal";
 import { about } from "@/lib/content";
-import { lawyers, office, waLink } from "@/lib/site";
+import { lawyers, waLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Sobre o escritório",
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/sobre" },
 };
 
-const members = [lawyers.tiago, lawyers.luiz];
+const members = [lawyers.silsi, lawyers.tiago, lawyers.luiz];
 
 const credentials = [
   {
@@ -192,15 +192,6 @@ export default function SobrePage() {
             </article>
           ))}
         </div>
-
-        <Reveal className="mt-24 border-t hairline pt-10">
-          <p className="max-w-2xl text-sm leading-relaxed text-grey-600">
-            Sócia-fundadora: Silsi de Oliveira Mendes Henrique Barbosa, que
-            iniciou a advocacia em {office.foundedYear} e segue à frente do
-            escritório, referência regional em direito administrativo de
-            trânsito.
-          </p>
-        </Reveal>
       </section>
 
       <section className="border-t hairline">

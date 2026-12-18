@@ -55,7 +55,12 @@ export const lawyers = {
     oab: "OAB/SP 96.122",
     phoneDisplay: "(11) 98476-0016",
     whatsapp: "5511984760016",
+    photo: "/images/dra-silsi.jpg",
     area: "Direito de Trânsito",
+    bio: [
+      "Sócia-fundadora do escritório, inscrita na OAB/SP sob o nº 96.122. Iniciou a prática da advocacia em março de 1988, em São Bernardo do Campo/SP, com foco no direito administrativo de trânsito.",
+      "Ao longo de mais de três décadas, tornou o escritório referência regional em uma área do direito ainda pouco conhecida pelos advogados, na defesa de condutores e de profissionais credenciados ao DETRAN/SP.",
+    ],
   },
 } as const;
 

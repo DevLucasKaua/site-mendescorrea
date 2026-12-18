@@ -181,14 +181,10 @@ export const lawyerProfile = {
   title: "Quem vai cuidar do seu caso",
   name: lawyers.silsi.name,
   credentials: `${lawyers.silsi.oab} | Direito de Trânsito`,
-  paragraphs: [
-    "Sócia-fundadora do escritório, inscrita na OAB/SP sob o nº 96.122. Iniciou a prática da advocacia em março de 1988, em São Bernardo do Campo/SP, com foco no direito administrativo de trânsito.",
-    "Ao longo de mais de três décadas, tornou o escritório referência regional em uma área do direito ainda pouco conhecida pelos advogados, na defesa de condutores e de profissionais credenciados ao DETRAN/SP.",
-  ],
-  // Provisório: o cliente vai enviar as fotos novas dos sócios
+  paragraphs: lawyers.silsi.bio,
   photo: {
-    src: "/images/site-escritorio.jpg",
-    alt: "Escritório da HBM Advogados em São Bernardo do Campo",
+    src: lawyers.silsi.photo,
+    alt: lawyers.silsi.name,
   },
   ctaLabel: "Falar com a Dra. Silsi no WhatsApp",
   ctaHref: waLink(
